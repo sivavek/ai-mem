@@ -1,11 +1,11 @@
 # Voltron / DEM Embedded SRE Context
 
 **Purpose:** Portable, sanitized working context for another AI assistant.
-**Last updated:** 2026-11-24
+**Last updated:** 2026-11-27
 
 ## Memory sync preference
 
-Keep this handoff synchronized with the canonical local project memory and the README in the user's `ai-mem` repository. Sync after meaningful changes to scope, validated service understanding, stakeholder decisions, deliverables, or next steps, and do a weekly reconciliation while the engagement is active. A weekly in-thread sync check is scheduled for Friday at 5:00 PM local app time. Push only when content has changed, and merge remote edits rather than overwriting them. The destination repository is public, so preserve the export boundary: no internal URLs/hostnames, customer or organization identifiers, incident-specific identifiers, credentials, or sensitive operational details. If push access fails, leave the local copy updated and tell Vivek what needs to be fixed.
+Keep this handoff synchronized with the canonical local project memory and the README in the user's `ai-mem` repository. Reconcile it periodically and after meaningful scope or status changes. Push only when the sanitized content changes, and merge remote edits rather than overwriting them. The destination repository is public, so include no internal URLs/hostnames, customer or organization identifiers, incident-specific identifiers, credentials, or sensitive operational details. If push access fails, leave the local copy updated and report what needs attention.
 
 ## Role and goal
 
@@ -24,35 +24,35 @@ The broader assignment is to understand the service, inventory and assess runboo
 
 ## Current focused deliverable
 
-The focused runbook for partial dashboard microapp route failures remains an existing draft pending team validation. A manager identified external-PR validation as a potential toil-reduction opportunity, and a related subtask is tracked. Kartikey's Nov 19 direction was to align candidate work with the Embedded SRE program. On Nov 20, Vivek chose a minimum viable PR change-record app integration in the target front-end repository, prioritizing a working integration over perfection and unrelated expansion. Desired behavior: the non-production environment should follow either a manual choice or the selected pipeline parameter. The DashX Jenkins PR pipeline has Commercial and China non-production parameters; the reference app reads provider-specific selections from PR-body checkboxes and does not consume pipeline parameters directly. The exact mapping from DashX deployment targets to the app's supported CHIM and ServiceNow environments remains to be established; China is not currently listed as supported. A local PR-template draft captures the gap. Keep this separate from the Actions-based PR validation work. Do not treat the runbook as approved or automation as validated until evidence supports it.
+The focused runbook for partial dashboard microapp route failures remains a draft pending team validation. A manager identified external-PR readiness review as a potential toil-reduction opportunity. The PR template has been updated in a draft change to add integration fields while preserving existing fields. Required field semantics, environment mapping, app installation/access, and a safe validation run are not confirmed. Do not treat the runbook as approved or the integration as validated until evidence supports it.
 
 Kartikey also requested a week-by-week record. `WEEKLY_ACTIVITY_LOG.md` begins on the kickoff plan's Day One, October 5, and combines the kickoff assignment, dated manager emails, the team's weekly progress report, and a supplied chat export. It records October service updates from the team's report with inferred calendar-week mappings clearly marked; Oct 12–16 remains a historical activity gap. Calendar invitations are not treated as proof of attendance, and chat messages without timestamps are flagged for confirmation. Future entries capture focus, evidence, decisions, gaps, measured impact, and next steps. Remaining gaps should be filled from Vivek's records rather than inferred.
 
-The weekly record maps the six core program activities and relevant operational-readiness/automation work to evidence and current status. It now has one source-linked weekly progress table with a Sam comment/validation field for every week, alongside the cross-week activity coverage matrix; repeated detailed week narratives were removed. Pending validation is not approval. The supplied DM and team progress report show runbook assessment and rollback-path work during the earlier weeks; DM messages have no timestamps, so some dates remain for confirmation. The reviewed manager emails add onboarding goals, meeting/stand-up invitations, a runbook update, a service-architecture discussion, and a positive but non-approving response. The focused runbook remains a draft; a qualitative FMEA for partial shell-to-microapp route failures is now drafted but is not complete or owner-reviewed. The formal 12-month incident review is not yet validated; no formal on-call rotation participation or toil-reduction measurement is recorded. PR validation and a new observability dashboard remain candidate secondary activities pending mutual selection and acceptance criteria.
+The weekly record maps the six core program activities and related operational-readiness work to evidence and status. Some historical dates remain for confirmation. The focused runbook remains a draft; a qualitative route-failure FMEA is available but incomplete and not owner-reviewed. Vivek reports completing a 12-month incident inventory and broad grouping; coverage, cause/fix analysis, and service-owner validation remain open. No formal on-call rotation participation or toil-reduction measurement is recorded. PR readiness and observability work need agreed scope and acceptance criteria.
 
 Current state:
 
 - The local draft has been revised and is awaiting service-team validation.
 - The service manager described it positively (“great so far again”), but this is not approval, operational validation, or evidence that it has been exercised.
 - The draft distinguishes confirmed information from hypotheses and explicitly marks unconfirmed SCC-specific actions and ownership.
-- A recovery check currently described is for an affected user or approved representative to retry the exact failed route/action in every affected surface and record the outcome. The service owners still need to confirm whether further checks are required.
+- Recovery criteria remain subject to service-owner confirmation.
 
 ## Service understanding so far
 
-- The dashboard shell hosts microapps, which can be independently built/deployed. A healthy shell or shell-level synthetic does not prove every microapp route works.
+- The dashboard shell hosts microapps, which can be independently built/deployed. A healthy shell check does not prove every microapp route works.
 - Existing service material describes microapp assets as bundled and hosted in object storage. Organization settings and selected versions can affect what users see.
-- BFG is associated with organization settings and version selection. Do not assume override inheritance, blast radius, restoration, or cleanup behavior without owner confirmation.
+- Version-selection controls are associated with service configuration. Do not assume their scope, restoration, or cleanup behavior without owner confirmation.
 - Role and scope behavior may affect menus and routes. Meeting material distinguishes the user-provisioning mode from a separate RBAC feature flag; do not conflate them or treat meeting descriptions as current operational authority.
-- SCC and standalone product surfaces can have different version controls and support paths. A support channel is known, but the current SCC UI/environment, authorized operator/approver, and exact procedure remain unconfirmed.
-- The documented source rollback flow includes a source revert and deployment pipeline. A temporary version selection may be a faster mitigation, but current setting labels, approvals, cleanup, and recovery must be confirmed with owners.
-- Environment and pipeline behavior can differ by commercial, government, and other deployment boundaries. Confirm the current component/version matrix rather than assuming parity.
+- Product surfaces can have different version controls and support paths. The current UI, authorized operator/approver, and exact procedure remain unconfirmed.
+- Source documentation describes a rollback path, but current approvals, cleanup, and recovery criteria require owner confirmation.
+- Deployment behavior can differ across environments. Confirm the current component/version matrix rather than assuming parity.
 
 ## Work completed and recent learning
 
 - Reviewed service and architecture documentation, deployment/on-call material, and relevant meeting recordings/notes.
 - Created a focused route-failure runbook draft and a self-contained consolidated Voltron/DEM knowledge document covering the requested architecture, repository/pipeline/environment, deployment/rollback, runbook, monitoring/on-call, contacts, references/incident learning, and open-owner topics. A local service folder also contains supporting source notes, the standalone runbook, a coverage checklist, and an open-question tracker. All checklist areas remain partial pending current owner, environment, monitoring, or access confirmation. The team Git destination is still being identified, so the folder remains local staging.
-- Inspected the deployment-guide screenshots and updated the route-failure runbook with the documented distinction between Release Please and manually triggered split deployments, plus the DashX form's change-ID field. The images do not confirm current approval policy, partial-failure rollback criteria, SCC procedure, or route-level recovery; those remain open.
-- During a runbook discussion, an active tenant issue arose and an experienced engineer used it to demonstrate version rollback and verification. This improved operational understanding but did not constitute a tabletop or validate every runbook step.
+- Reviewed deployment material and updated the route-failure runbook with documented release/rollback context. Approval policy, product-specific procedure, and route-level recovery remain open.
+- An experienced engineer demonstrated part of a live recovery process during a runbook discussion. This improved operational understanding but did not constitute a tabletop or validate every runbook step.
 - Reviewed a separate RBAC overview recording and a separate teammate discussion summary. Keep those sources distinct; the teammate document is an overview of a call, not a recording/transcript of that person.
 - Identified an incident-review lead using dashboard/service search terms. Access guidance and monitoring links from a teammate are still pending.
 - A resource manager asked that SCC/BFG questions be assigned to an owner and discussed in the team's regular stand-ups; until confirmation, mark them unconfirmed.
@@ -85,13 +85,13 @@ Current state:
 
 **More service understanding (from docs and recordings; verify before operational use):**
 
-- The dashboard service is treated as P0. It owns the dashboard experience, BFG, the design system/CSS layer, onboarding, and the microapp hosting framework (assets in object storage, served via CDN).
-- A web entry point bootstraps the shell. SCC uses a separate remote-frame entry, which has module-federation differences. A manifest drives routes and menus, and RBAC affects menu and route generation.
-- The network-experience side includes a UI microapp, a Go proxy service behind the API gateway/load balancer/containers, an AI assistant, and infrastructure running network-monitoring agents. Moving that infrastructure onto the dashboard platform is a work-in-progress proposal, not a decision.
-- Environments include commercial, a regional sovereign deployment, and several government levels. App presence is not uniform across them. The SCC integration version setting affects all integration orgs.
-- The evidence incident showed a detection gap: the shell loaded and shell-level synthetics did not fire, so the route failure was detected days later. It was mitigated by pinning an older version and rolling back.
-- Known documentation conflicts to resolve with owners: proxy GA status, whether an auth migration is complete (its cutoff date has passed), and the rollout status of a security component.
-- A past regional certificate-expiry outage led to auto-renewal being added.
+- The dashboard service owns a shell and microapp hosting framework, along with related components.
+- Product surfaces may use distinct integration paths; manifests and access controls can affect routes and menus.
+- Adjacent components include a UI, proxy, assistant, and monitoring infrastructure. Their current ownership and integration boundaries need confirmation.
+- Deployment behavior differs by environment; do not assume a shared version or procedure.
+- A past route-failure case highlighted that shell-level checks can miss a microapp-specific failure. The documented mitigation and recovery process still need owner validation.
+- Older documents contain conflicting component and migration status. Confirm current state with owners rather than relying on stale references.
+- Historical reliability changes are useful learning inputs, but should be checked against current service guidance.
 
 **Working preference:** when I share meeting transcripts or dictation, categorise who said what and confirm attribution with me before updating notes.
 
@@ -101,53 +101,28 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 
 - **Program rules:** do all 6 core activities, plus at least 4 secondary activities agreed with the dev manager. Sign off a one-page charter covering the focus track, top 3 deliverables and explicit out-of-scope items. Program wrap-up is **1 Dec 2026**, where each embedded engineer proposes how they will share knowledge. The 1-month checkpoint was 3 Nov.
 - **My pod's suggested focus:** service architecture, observability, runbooks. The closest program focus track is "Automated Recovery & Runbooks", in a lighter form.
-- **Gaps as of 17 Nov:** no signed charter or activity selection; no on-call participation yet (the team is US-based); FMEA not started; incident review and observability inventory only partial; runbook awaiting validation.
+- **Current gaps:** no service-owner validation of the runbook, FMEA, or incident categories; no formal on-call participation is recorded; observability mapping is partial. Confirm focus and success measures with the manager.
 - **Proposed selection (not yet agreed):** the core 6, plus outage/degradation-mode assessment, runbooks for recurring outage modes, actionable vs non-actionable alert classification, and service/infra ownership boundaries. Proposed out of scope: deploy-from-scratch, backlog fix, top-10 automated remediation.
 - **Proposed top 3 deliverables:**
   1. Owner-reviewed, tabletop-walked route-failure runbook.
   2. Scoped FMEA of the shell → microapp delivery path, built from the 12-month incident review.
   3. Alert/observability inventory with classification and detection gaps.
-- **Timeline:**
-  - Week of 17 Nov: charter sign-off at stand-up, incident inventory, monitor inventory.
-  - Week of 24 Nov: FMEA, alert classification, runbook tabletop. US holiday, so expect slow responses.
-  - 1 Dec: wrap-up pack, knowledge-sharing proposal, proposed ownership area.
-- **Confirmed 17 Nov:**
-  - End date is 1 Dec; I may ask for an extension to 5 Dec.
-  - The 1-month checkpoint never happened. Progress is tracked in a shared program sheet instead.
-  - Access today: incident portal, CI (Jenkins), read-only cloud. Not yet: logging/search and paging.
-  - Service manager runbook feedback still pending.
-  - The intended SCC/BFG/recovery reviewer accepted a meeting just before the stand-up. Goal: get each runbook step marked confirmed / changed / other owner, plus a tabletop date.
+- **Recent timing:** the expected engagement wrap-up is near 1 Dec; any extension is unconfirmed. Progress is tracked in a shared program sheet. Verify current access and reviewer availability directly rather than relying on older notes.
 
-## Incident review first pass (synced 2026-11-17, sanitized)
+## Incident review first pass (updated 2026-11-27, sanitized)
 
-- **Scope:** 10 incidents in the last 12 months tagged to the dashboard/network-experience services. Severity: four significant, six low.
-- **Provisional themes** (from titles only; to be confirmed from retros):
-  - A. Partial UI failure after a change (shell loads, pages fail): 3 incidents. Supports the current runbook.
-  - B. Dependency or auth failure (gateway/DB, monitoring vendor, token): 3 incidents. Candidate for the second runbook.
-  - C. Certificate expiry: 1 incident, widest impact.
-  - D. Data correctness / operational error: 3 incidents, likely owned by the backend team rather than the frontend service. This is an ownership-boundary question.
-- **Next:**
-  - Widen the search terms to check completeness.
-  - Read the 5 available retros for detection source, time to detect/mitigate, fix and recurrence.
-  - Confirm ownership per incident with the service team.
+- Vivek reports completing and broadly grouping a 12-month incident inventory. Search coverage, cause/fix attribution, and owner validation remain open.
+- Provisional themes include partial UI failures, dependency/authentication issues, certificate problems, and data/operational issues. These are learning categories, not confirmed root-cause rules or team-wide procedures.
+- Next: validate coverage, patterns, and ownership with the service team.
 
-## Stand-up update (synced 2026-11-17 evening, sanitized)
+## Stand-up update (updated 2026-11-27, sanitized)
 
-- **Ownership:** most incidents on my first list belong to a different (backend dashboard) team.
-  - The network-experience incidents belong to this team and already have well-regarded runbooks. My next step is to review those.
-  - The service manager will return an edited list.
-  - A senior engineer will confirm which earlier incidents belong to the frontend service. He still owes me runbook feedback.
-- **Implication:** the team has only about 2–4 incidents in 12 months. The FMEA must be design-based, not only history-based. Forward-looking inputs:
-  - an upcoming multi-account navigation/routing feature
-  - a cross-origin allowlist change for a new embedding surface
-  - a minor org-settings workaround
-- **Deployment freeze until 5 Dec**, so the runbook can only be exercised through a tabletop before my end date.
-- **Possible detection control:** a teammate added end-to-end tests covering all 6 microapps. To confirm: do they run after each deploy or only in CI?
+- Incident ownership spans more than one service team; validate the final inventory and runbook coverage with the respective owners.
+- The in-scope incident set may be small, so FMEA should also consider design and dependency failure modes. Confirm candidate changes and existing end-to-end checks with the team.
 
-## Live walkthrough and incident-inventory update (synced 2026-11-17, sanitized)
+## Live walkthrough and incident-inventory update (sanitized)
 
-- A live tenant issue arose during a runbook discussion, and an experienced engineer walked through the resolution. The approach described was to select a known-good frame version, wait for propagation, verify the affected organization, and remove its override only after verification. Reverting to the last known-good release was described as the preferred rollback approach.
-- Older frames may not support some custom telemetry events, which could fail silently; verify relevant behavior after changing versions. These are reported operational learnings, not a validated general procedure. Approval, exact setting/UI, propagation time, and applicability across product surfaces still require confirmation.
+- A live issue arose during a runbook discussion, and an experienced engineer demonstrated part of the recovery process. This is a learning example, not a validated general procedure. Approval, exact UI, propagation behavior, and applicability across product surfaces still require confirmation.
 - The engineer offered to map issue types to runbook actions and support on-call shadowing. Ownership boundaries between the settings site and the dashboard frame service were clarified.
 - The stand-up covered incident-inventory ownership; the service manager corrected the ownership assessment, and a tracking reference was shared. Preserve the updated ownership when continuing the incident review.
 - Follow-up: share the incident inventory, review the team's existing runbooks, continue a design-based FMEA, and arrange shadowing/tabletop work. This walkthrough is not itself a tabletop or full runbook validation.
@@ -160,54 +135,52 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 
 ## Manager 1:1 update (summary supplied 2026-11-19, sanitized)
 
-- **Reported toil:** the weekly on-call engineer manually reviews external PRs as a deployment gatekeeper, checking required checklist items, test evidence, and approved change-ticket presence, with repeated follow-up when contributors omit items.
-- **Near-term priority:** investigate a GitHub PR check/Action that surfaces missing requirements. The proposed first pass checks checklist completion, change-ticket presence/approval, and basic test evidence. Another team's existing validation flow was suggested as a template; exact implementation and policy are not yet verified.
+- **Reported toil:** recurring manual review of external PR readiness was identified as a possible time-saving opportunity.
+- **Near-term priority:** assess a small PR-template/integration improvement. Exact requirements, implementation, and policy are not yet verified.
 - The manager said she would create a tracking subtask with the requirements and supporting runbook/docs. Vivek will discuss capacity with his resource manager before implementation. Dashboard aggregation is useful but was deprioritized for future tracking.
-- Open details: exact checklist fields/evidence, ticket approval verification, informational vs blocking behavior, event/permission constraints, maintenance owner, and rollout/rollback. Review the ticket and referenced docs before coding; use the transcript only if those sources leave policy ambiguous.
+- Open details: required fields/evidence, status verification, informational vs blocking behavior, permissions, maintenance owner, and rollout/rollback.
 - The manager also reportedly said some transferred services already have maintained runbooks/monitors while Voltron has gaps, and she would identify specific incidents needing runbook work. Keep the existing runbook scope and incident review, but align any expansion to those specific findings.
 
 ## PR validation reference review (2026-11-19, sanitized)
 
-- The target repo's existing PR template asks for work-item/change-ticket fields, checklist completion, a testing description with environment selections, author certification, and a screenshot. This provides a starting point for content validation.
-- The reference implementation separates (1) an Actions check for PR title/template/checklist/default text and (2) a release-targeted Actions check that verifies ticket-link presence and allowed URL formats. These checks comment on the PR, add labels, and set a workflow result. The ticket check does not call the ticket systems to establish approval state.
-- A separate Probot/GitHub App responds to PR-comment commands. Its documented commands include dry-run, create, update, revoke, and status validation for change records. The sample PR shows it creating change records; that is distinct from the Actions validation results. App installation needs repository administration approval, and the sample does not prove status lookup is wired into a merge-blocking check.
-- **Implementation direction (proposal):** first adapt deterministic template and ticket-link validation to the target repo's existing PR template. Treat actual approval-state checks as a separate integration requiring an approved source and explicit passing states. Test-evidence presence is not proof tests ran; confirm whether evidence links or existing CI signals are expected. Confirm branch/environment policy, blocking behavior, exceptions/bypass, and ownership before enforcing.
-- The PR-validation work is now recorded as a high-priority subtask under the embedded-service readiness baseline, but remains in triage with no assignee or acceptance criteria in the reviewed snapshot. The parent task calls for one critical government-environment user-journey baseline: confirm scope, review existing E2E/CI and monitoring, assess deployment validation/runbook coverage, conduct a safe walkthrough/tabletop, and document evidence and follow-ups. It explicitly says to reuse existing tests and avoid duplicating work owned elsewhere.
-- The linked on-call guide says the manual PR gate checks an approved reviewer, successful build/quality gate, adequate tests and test screenshots/video, linked change records, and—when targeting government environments—an approved ServiceNow ticket. Treat these as candidate requirements; the subtask must define which ones automation covers and for which branch/environment.
+- Template-based checks can establish whether required information is present, but presence alone does not prove tests ran or approvals are valid.
+- A separate integration may report or create change records. Installation/access, environment mapping, and whether its results enforce a merge policy must be confirmed with owners.
+- **Implementation direction (proposal):** keep deterministic content checks distinct from ticket-state validation. Agree supported branches/environments, blocking behavior, exceptions/bypass, and ownership before enforcement.
+- Related work is tracked under the service-readiness effort. Confirm current acceptance criteria and status in the source tracker before relying on this summary; reuse existing tests and avoid duplicate implementation.
+- Existing on-call guidance describes manual PR readiness checks. Treat those as candidate requirements until the assigned scope and environments are confirmed by the service owner.
 
 ## Incident-process case study (updated 2026-11-24, sanitized)
 
-- A resolved third-party cloud-region incident was reviewed as a learning case for incident declaration and internal-detection recording. The available case record identifies an internal browser/login synthetic as the detection source; the incident was formally created later. The time gap is a question for process review, not proof of a policy breach.
-- The internal-discovery field was corrected after its meaning was discussed. This confirms how the case was classified, but the service-wide incident-opening trigger and current field guidance still need confirmation from the process owner. Reported confusion or missed fields have not been measured as a baseline.
-- The case review identified inconsistent impact classification between the incident system and its Jira mirror. A concise ticket draft was prepared to capture the investigation and seek owner-confirmed guidance; a separate case-based runbook draft describes evidence capture, status updates, and recovery verification. These drafts do not reopen or repeat the resolved incident response, and no Jira issue, policy, alerting, or incident-form change has been made.
-- The outage runbook was reorganized into a responder flow: detect, triage decision tree, declare when the approved trigger is met, mitigate, communicate, verify recovery, then resolve/close/review. The declaration threshold, escalation route, update cadence, and recovery criteria remain owner-validation items.
-- The case-study portion of the manager's ask is addressed: the detection source has been identified and the process gap has been documented. The work is not complete as team guidance until the opening trigger and field semantics are validated and the resulting decision aid is recorded in the agreed location.
+- A past incident was reviewed as a learning case for incident declaration and record consistency. Owner confirmation is still needed for the declaration trigger and current incident-field guidance; no policy breach is inferred.
+- A case-based response-runbook draft was prepared with a responder lifecycle. Declaration threshold, escalation, update cadence, and recovery criteria remain owner-validation items. No policy or incident-system change has been made.
+- The case study has surfaced process questions, but it is not complete as team guidance until the relevant owner confirms them and the decision aid is recorded in the agreed location.
 
 ## FMEA progress (updated 2026-11-24, sanitized)
 
-- A qualitative FMEA draft is available for partial dashboard/microapp route failures, using one confirmed pattern and one provisional comparison case. Failure-mode wording and technical mechanism still need service-engineer validation.
+- A qualitative FMEA draft is available for partial dashboard/microapp route failures. Failure-mode wording and technical mechanism still need service-engineer validation.
 - Risk scales, scoring, treatment priorities/owners, and broader case-set validation are pending. A Jira ticket draft was prepared to complete and review the analysis; no ticket has been created. The current worksheet is a working draft and is not presented as a completed or approved FMEA.
-- Review of the approved retrospective for the anchor route-failure case clarified that impact was configuration-dependent, existing internal checks missed the affected variants, and diagnosis correlated the affected cohort with a recent authorization/routing change. Recovery across separate surfaces and later rollback verification were recorded as distinct milestones. The document also flags incident splitting as added overhead, proposes broader end-to-end coverage/documentation/faster rollback, and contains unresolved metric/timeline definitions. Treat these as case-specific evidence and follow-up questions, not team-wide policy without owner validation.
+- Review of an approved retrospective surfaced environment-dependent impact, a detection-coverage gap, and questions about recovery verification and incident metrics. Treat these as case-specific findings pending owner review, not team-wide policy.
 
-## Published documentation and issue-link audit (2026-11-24, sanitized)
+## Published documentation and issue-link audit (updated 2026-11-27, sanitized)
 
-- Vivek supplied links to the service knowledge base, route-failure FMEA and runbook, incident runbook, and team/program weekly reports, plus their tracking issues. The current source records were checked; public memory intentionally omits internal URLs and issue/incident identifiers.
-- The route-failure FMEA is a working draft with one unscored failure mode, unresolved evidence/reviewer questions, and a very wide worksheet that needs a more readable layout and linked evidence.
-- The incident runbook exists in Confluence, but its published version needs synchronization with the newer local responder lifecycle and triage decision tree. Declaration, escalation, update cadence, and recovery criteria still need owner confirmation.
-- The service KB and weekly reports contain older inventory/FMEA status. Refresh them against dated evidence; keep user-reported grouping separate from service-owner validation.
-- Jira tracking links were checked. Some child issues still need links to their published documentation and clearer remaining acceptance/validation work. No external pages or issues were edited during the audit.
+- Published service, runbook, FMEA, and weekly-report artifacts were reviewed against local drafts. Public memory intentionally omits internal links and work-item/incident identifiers.
+- The route-failure FMEA is a working draft; evidence links, readability, scoring, and owner review remain open.
+- A published incident-response runbook needs synchronization with the newer local responder lifecycle. Declaration threshold, escalation, update cadence, and recovery criteria still need owner confirmation.
+- Some published service/weekly materials are stale relative to later user-reported inventory and FMEA work. Update them from dated evidence and keep user-reported grouping distinct from owner validation.
+- Some tracking records still need documentation links and clearer remaining acceptance/validation work. No external pages or issues were edited during the audit.
 
-## Status check (synced 2026-11-25, sanitized)
+## Status check (synced 2026-11-27, sanitized)
 
-- The current engagement context lists Dec 1 as the end date; a possible extension to Dec 5 is not confirmed. A US holiday on Nov 26–27 may slow owner responses, so open validation questions should be raised early.
+- The current engagement context lists Dec 1 as the expected end date; an extension is unconfirmed. Keep remaining validation work prioritized for the close-out window.
 - The structured incident-response runbook is now present in the local project files. Its published copy still needs synchronization; declaration, escalation, update cadence, and recovery criteria require owner confirmation.
 - The partial route-failure FMEA is published as a working draft. Its worksheet remains wide, evidence links need improvement, and scoring and service-owner review are still open.
-- The 12-month incident inventory is reported complete and broadly grouped, but source coverage and owner validation remain undocumented. The updated weekly activity log records work through Nov 24; separate daily journal notes after Nov 20 were not checked.
-- PR-template fields were updated in a draft change, but app installation/access and the dry run remain unconfirmed. No merge enforcement or approval-state validation is claimed.
+- The 12-month incident inventory is reported complete and broadly grouped, but coverage, cause/fix analysis, and owner validation remain undocumented.
+- PR-template fields were updated in a draft change. A manual description update, app installation/access, and safe validation remain pending or unconfirmed. No merge enforcement or approval-state validation is claimed.
+- The published documentation audit identified stale service/weekly entries and local-vs-published runbook differences; synchronization and owner review remain open.
 
 ## Working cadence (synced from Claude project, 2026-11-24)
 
-- A weekday morning planning routine (8:40 AM local time) carries unchecked to-dos and pending/blocked items from the previous daily journal note into a new dated note, then gives the top 3 tasks with expected outputs, stand-up asks on Tue/Thu, and days left until the 1 Dec wrap-up.
+- A weekday morning planning routine carries unchecked to-dos and pending/blocked items from the prior daily journal into a new dated note, then gives the top tasks with expected outputs, stand-up asks, and time remaining until wrap-up.
 - It prioritizes work that moves the three proposed deliverables: the owner-reviewed route-failure runbook, the scoped FMEA built from the incident review, and the alert/observability inventory. It only reads notes and messages Vivek; it does not message others or change tickets, docs, or production.
 - Daily journal notes are Vivek's reusable record of Embed SRE work; keep them updated with to-dos and outcomes.
 
