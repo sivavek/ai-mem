@@ -1,7 +1,7 @@
 # Finance — Trading and Investing Context
 
 **Purpose:** Portable working context for AI assistance on Vivek's trading and investing (Claude project "Finance"). Kept separate from work/SRE context (repo root) and other projects (`business/`).
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-30
 **Repo is public:** no account ids, credentials or contract notes here. Trade P&L is included with Vivek's OK (25 Nov 2026).
 
 ## Files
