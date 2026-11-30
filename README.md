@@ -1,7 +1,7 @@
 # Voltron / DEM Embedded SRE Context
 
 **Purpose:** Portable, sanitized working context for another AI assistant.
-**Last updated:** 2026-11-24
+**Last updated:** 2026-11-30
 
 ## Memory sync preference
 
@@ -204,6 +204,12 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 - The partial route-failure FMEA is published as a working draft. Its worksheet remains wide, evidence links need improvement, and scoring and service-owner review are still open.
 - The 12-month incident inventory is reported complete and broadly grouped, but source coverage and owner validation remain undocumented. The updated weekly activity log records work through Nov 24; separate daily journal notes after Nov 20 were not checked.
 - PR-template fields were updated in a draft change, but app installation/access and the dry run remain unconfirmed. No merge enforcement or approval-state validation is claimed.
+
+## ThousandEyes agent redeployment runbook (synced 2026-11-30, sanitized)
+
+- A runbook draft for redeploying a failed ThousandEyes Enterprise Agent in one DEM DC was restructured for on-call use: quick reference, symptoms/impact, decision table (one DC = redeploy; several DCs, missing cluster or infrastructure problem = escalate), concrete triage, single-DC redeploy, recovery verification, rollback handling, communication, known exceptions, DC appendix and revision history.
+- Verified against the deploy pipeline code, its helpers, the DC constants, the agent setup README and the deployment docs. Key facts: one DC = one ThousandEyes cluster with one member; metrics live under the cluster's agentId, so a normal redeploy keeps history while forced cluster recreation breaks it. Redeploy the already-running version (same tag as the rollback version). Rollback runs as a separate queued build. Recovery needs the build description ending in OK, one online cluster member, and the synthetic green.
+- Not approved or exercised. Open items: prod deploy permission and emergency change-ticket use for on-call, whether direct container/pod restarts are allowed, owner/escalation/alert room (service owner); what the two synthetic tests check, DC field, frequency and threshold (manager); what the validation job checks.
 
 ## Working cadence (synced from Claude project, 2026-11-24)
 
