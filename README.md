@@ -178,16 +178,18 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 - PR-template fields were updated in a draft change, and Vivek reports the integration app is installed. The PR remains open/draft; a populated description and dry-run are still pending. No merge enforcement or approval-state validation is claimed.
 - The published documentation audit identified stale service/weekly entries and local-vs-published runbook differences; synchronization and owner review remain open.
 
+## Additional operational runbook work (updated 2026-11-30, sanitized)
+
+- A separate assigned task is to prepare an operational runbook for redeploying a monitoring agent when its test reports missing results. A local draft now includes a quick reference, impact summary, triage and escalation decision points, redeployment and recovery checks, communication guidance, and open owner-review items.
+- The draft is based on current service documentation but has not been approved or exercised. Review is needed to confirm the alert mapping, severity and impact, production authorization and recovery criteria, escalation contacts, and notification channel before publication or use on call.
+- A second draft version contains more detailed platform-specific steps. Retain only steps validated by the current owners and source procedures; do not publish unverified time estimates, access paths, or recovery claims.
+
 ## Status update (synced 2026-12-04, sanitized)
 
 - The PR integration app installation is reported complete. The PR remains open and in draft; its body needs representative field values before a dry-run. The dry-run and any separately authorized non-production record-creation check have not been reported as completed.
 - The dry-run is understood not to create change records. Confirm the service/environment mapping and intended non-production target with an owner before any record-creation command.
 - A separate monitoring-agent redeployment runbook draft is in progress. It has not been approved or exercised; owner review of authorization, alert mapping, escalation and recovery criteria remains open.
 - Other open evidence areas remain: owner validation of the route-failure runbook and FMEA, incident inventory coverage and cause/fix attribution, observability mapping, and formal on-call participation.
-
-## Additional operational runbook work (updated 2026-11-30, sanitized)
-
-- A separate monitoring-agent redeployment runbook draft was prepared for on-call use. It has not been approved or exercised; owners still need to validate authorization, alert mapping, escalation, and recovery criteria.
 
 ## Working cadence (synced from Claude project, 2026-11-24)
 
