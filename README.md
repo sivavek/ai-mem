@@ -1,7 +1,7 @@
 # Voltron / DEM Embedded SRE Context
 
 **Purpose:** Portable, sanitized working context for another AI assistant.
-**Last updated:** 2026-11-27
+**Last updated:** 2026-12-04
 
 ## Memory sync preference
 
@@ -24,7 +24,7 @@ The broader assignment is to understand the service, inventory and assess runboo
 
 ## Current focused deliverable
 
-The focused runbook for partial dashboard microapp route failures remains a draft pending team validation. A manager identified external-PR readiness review as a potential toil-reduction opportunity. The PR template has been updated in a draft change to add integration fields while preserving existing fields. Required field semantics, environment mapping, app installation/access, and a safe validation run are not confirmed. Do not treat the runbook as approved or the integration as validated until evidence supports it.
+The focused runbook for partial dashboard microapp route failures remains a draft pending team validation. A manager identified external-PR readiness review as a potential toil-reduction opportunity. The PR template has been updated in a draft change to add integration fields while preserving existing fields. Vivek reports the integration app is now installed. The PR remains open and in draft; its description still needs populated fields before the dry-run. Service/environment mapping and a safe validation run remain unconfirmed. Do not treat the runbook as approved or the integration as validated until evidence supports it.
 
 Kartikey also requested a week-by-week record. `WEEKLY_ACTIVITY_LOG.md` begins on the kickoff plan's Day One, October 5, and combines the kickoff assignment, dated manager emails, the team's weekly progress report, and a supplied chat export. It records October service updates from the team's report with inferred calendar-week mappings clearly marked; Oct 12–16 remains a historical activity gap. Calendar invitations are not treated as proof of attendance, and chat messages without timestamps are flagged for confirmation. Future entries capture focus, evidence, decisions, gaps, measured impact, and next steps. Remaining gaps should be filled from Vivek's records rather than inferred.
 
@@ -175,8 +175,19 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 - The structured incident-response runbook is now present in the local project files. Its published copy still needs synchronization; declaration, escalation, update cadence, and recovery criteria require owner confirmation.
 - The partial route-failure FMEA is published as a working draft. Its worksheet remains wide, evidence links need improvement, and scoring and service-owner review are still open.
 - The 12-month incident inventory is reported complete and broadly grouped, but coverage, cause/fix analysis, and owner validation remain undocumented.
-- PR-template fields were updated in a draft change. A manual description update, app installation/access, and safe validation remain pending or unconfirmed. No merge enforcement or approval-state validation is claimed.
+- PR-template fields were updated in a draft change, and Vivek reports the integration app is installed. The PR remains open/draft; a populated description and dry-run are still pending. No merge enforcement or approval-state validation is claimed.
 - The published documentation audit identified stale service/weekly entries and local-vs-published runbook differences; synchronization and owner review remain open.
+
+## Status update (synced 2026-12-04, sanitized)
+
+- The PR integration app installation is reported complete. The PR remains open and in draft; its body needs representative field values before a dry-run. The dry-run and any separately authorized non-production record-creation check have not been reported as completed.
+- The dry-run is understood not to create change records. Confirm the service/environment mapping and intended non-production target with an owner before any record-creation command.
+- A separate monitoring-agent redeployment runbook draft is in progress. It has not been approved or exercised; owner review of authorization, alert mapping, escalation and recovery criteria remains open.
+- Other open evidence areas remain: owner validation of the route-failure runbook and FMEA, incident inventory coverage and cause/fix attribution, observability mapping, and formal on-call participation.
+
+## Additional operational runbook work (updated 2026-11-30, sanitized)
+
+- A separate monitoring-agent redeployment runbook draft was prepared for on-call use. It has not been approved or exercised; owners still need to validate authorization, alert mapping, escalation, and recovery criteria.
 
 ## Working cadence (synced from Claude project, 2026-11-24)
 
