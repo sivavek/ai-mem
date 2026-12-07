@@ -191,6 +191,15 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 - A separate monitoring-agent redeployment runbook draft is in progress. It has not been approved or exercised; owner review of authorization, alert mapping, escalation and recovery criteria remains open.
 - Other open evidence areas remain: owner validation of the route-failure runbook and FMEA, incident inventory coverage and cause/fix attribution, observability mapping, and formal on-call participation.
 
+## Dev manager sync (2026-12-07, sanitized; transcript partial)
+
+- Deployments this week before the change freeze; pipeline-related PRs merge next week so they do not disrupt the deploy flow.
+- PR template + PR-validation bot: the new template keeps all old-template fields, so it is non-breaking. The bot only checks that required fields are filled and then creates the change record; if fields are missing, the existing manual flow continues. Vivek to raise merge approval at the end of the next stand-up (8 Dec). Team adoption is planned after this week's deploys because of training; merging the bot this week vs next week is still open.
+- Possible follow-up: add bot status fields to Brianna's PR review tracker/intake form (it checks change-ticket and approval status). Goal: replace ad hoc PR requests in chat rooms with a structured intake.
+- Runbooks: both the monitoring-agent redeployment runbook and the partial route-failure runbook still lack team review. Vivek to repost both in the new ops room; Sam to review them on 7 Dec. The team redeployed the monitoring agents the previous Friday and hit a couple of snags, which Sam can feed into the review.
+- FMEA scoring: the incident inventory is reported exhausted (all incidents from the past year were shared; the worst was a certificate expiry since handed to the team that owns certificates). Sam to look through customer-found defects (CFDs) for lower-severity, few-tenant candidates to calibrate low vs high severity against the max-severity anchor case.
+- A micro-app CI job for a new pre-prod stage was being discussed when the transcript ended; details not captured.
+
 ## Working cadence (synced from Claude project, 2026-11-24)
 
 - A weekday morning planning routine carries unchecked to-dos and pending/blocked items from the prior daily journal into a new dated note, then gives the top tasks with expected outputs, stand-up asks, and time remaining until wrap-up.
