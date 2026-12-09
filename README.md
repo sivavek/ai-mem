@@ -1,7 +1,7 @@
 # Voltron / DEM Embedded SRE Context
 
 **Purpose:** Portable, sanitized working context for another AI assistant.
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-09
 
 ## Memory sync preference
 
@@ -191,17 +191,15 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 - A separate monitoring-agent redeployment runbook draft is in progress. It has not been approved or exercised; owner review of authorization, alert mapping, escalation and recovery criteria remains open.
 - Other open evidence areas remain: owner validation of the route-failure runbook and FMEA, incident inventory coverage and cause/fix attribution, observability mapping, and formal on-call participation.
 
-## Dev manager sync (2026-12-07, sanitized)
+## Recent coordination and platform notes (2026-12-07 to 2026-12-09, sanitized)
 
-- Deployments this week before the change freeze; pipeline-related PRs merge next week so they do not disrupt the deploy flow.
-- PR template + PR-validation bot: the new template keeps all old-template fields, so it is non-breaking. The bot only checks that required fields are filled and then creates the change record; if fields are missing, the existing manual flow continues. Vivek to raise merge approval at the end of the next stand-up (8 Dec). Team adoption is planned after this week's deploys because of training; merging the bot this week vs next week is still open.
-- Possible follow-up: add bot status fields to Brianna's PR review tracker/intake form (it checks change-ticket and approval status). Goal: replace ad hoc PR requests in chat rooms with a structured intake.
-- Runbooks: both the monitoring-agent redeployment runbook and the partial route-failure runbook still lack team review. Vivek to repost both in the new ops room; Sam to review them on 7 Dec. The team redeployed the monitoring agents the previous Friday and hit a couple of snags, which Sam can feed into the review.
-- FMEA scoring: the incident inventory is reported exhausted (all incidents from the past year were shared; the worst was a certificate expiry since handed to the team that owns certificates). Sam to look through customer-found defects (CFDs) for lower-severity, few-tenant candidates to calibrate low vs high severity against the max-severity anchor case.
-- Micro-app pre-prod pipeline plan (agreed with the test lead and Sam's team): step 1, by 18 Dec, a new pre-prod job on the micro-app CI controller that deploys like the current production job, can be triggered manually or automatically, and stores a pre-prod-tagged build in object storage so weekly tests can run on it. Step 2, over the break, promote the same build from pre-prod to prod by retagging it (a ~5-minute prod deploy instead of the current hours-long weekly release-tool run on Fridays). Sam's team provides functionality the release tool can call; the release-tool changes are owned by another team.
-- The existing production pipeline stays in place as a break-glass path for a while after the break.
-- Vivek's actions: review the micro-app CI controller and its infra repo; check how the new pipeline affects the runbooks already written; write a runbook for the current deploy process and identify recovery/improvement opportunities; review the pipeline PRs when ready; post meeting minutes in the ops space so items can be assigned.
-- Sam will also review the knowledge base (feedback delayed by a busy period).
+- Meeting notes recorded follow-up reviews of the route-failure and monitoring-agent runbook drafts, feedback on the service knowledge and weekly activity records, and additional FMEA calibration using lower-severity cases. These are assignments/plans only; no completed review, approval, training, or rollout is established.
+- The PR-template integration is planned for team adoption after training. Merge and adoption remain unconfirmed.
+- A read-only review is assigned to compare the CI controller and its infrastructure configuration with a proposed pre-production/promotion design, then identify whether existing runbooks need updates. The current controller configuration and implementation are unverified; no build or deployment was run.
+- A prior handoff also listed a possible current-deployment runbook and future pipeline PR reviews, but the latest local meeting summary does not clearly confirm those assignments. Verify the original notes before treating them as commitments.
+- Review of the route-failure and monitoring-agent runbook drafts, the service knowledge document, and the weekly activity record remains pending. FMEA calibration is waiting on additional lower-severity examples; no new scores or approvals are established.
+- A request message for access to monitoring tools was drafted, but there is no evidence it was submitted or that access was granted.
+- Separately, a platform discussion raised possible future replacement of personal access tokens (PATs) with GitHub Apps in Jenkins pipelines. This is not part of the service-team assignment and should not be conflated with the existing PR integration app. General Jenkins guidance is to use GitHub App credentials through the GitHub Branch Source plugin and short-lived installation tokens for pipeline API operations; confirm plugin compatibility, permissions, and local platform standards before implementation.
 
 ## Working cadence (synced from Claude project, 2026-11-24)
 
