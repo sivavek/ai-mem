@@ -24,7 +24,7 @@ The broader assignment is to understand the service, inventory and assess runboo
 
 ## Current focused deliverable
 
-The focused runbook for partial dashboard microapp route failures remains a draft pending team validation. A manager identified external-PR readiness review as a potential toil-reduction opportunity. The PR template has been updated in a draft change to add integration fields while preserving existing fields. Vivek reports the integration app is now installed. The PR remains open and in draft; its description still needs populated fields before the dry-run. Service/environment mapping and a safe validation run remain unconfirmed. Do not treat the runbook as approved or the integration as validated until evidence supports it.
+The focused runbook for partial dashboard microapp route failures remains a draft pending team validation. A manager identified external-PR readiness review as a potential toil-reduction opportunity. The PR template has been updated in an open draft change to add integration fields while preserving existing fields. Vivek reports the integration app is installed. A dry-run command on the existing PR received a bot response listing missing fields; no supported change environment was selected, so provider checks were skipped. No change records were created or modified. This confirms command delivery, not completed template or provider validation. The existing PR description is not populated automatically from the template change; after the template merges, a new PR can be used to run a field-complete dry-run. Do not treat the runbook as approved or the integration as fully validated until the agreed checks pass.
 
 Kartikey also requested a week-by-week record. `WEEKLY_ACTIVITY_LOG.md` begins on the kickoff plan's Day One, October 5, and combines the kickoff assignment, dated manager emails, the team's weekly progress report, and a supplied chat export. It records October service updates from the team's report with inferred calendar-week mappings clearly marked; Oct 12–16 remains a historical activity gap. Calendar invitations are not treated as proof of attendance, and chat messages without timestamps are flagged for confirmation. Future entries capture focus, evidence, decisions, gaps, measured impact, and next steps. Remaining gaps should be filled from Vivek's records rather than inferred.
 
@@ -34,18 +34,13 @@ Current state:
 
 - The local draft has been revised and is awaiting service-team validation.
 - The service manager described it positively (“great so far again”), but this is not approval, operational validation, or evidence that it has been exercised.
-- The draft distinguishes confirmed information from hypotheses and explicitly marks unconfirmed SCC-specific actions and ownership.
+- The draft distinguishes confirmed information from hypotheses and explicitly marks environment-specific recovery actions and ownership that still need confirmation.
 - Recovery criteria remain subject to service-owner confirmation.
 
 ## Service understanding so far
 
-- The dashboard shell hosts microapps, which can be independently built/deployed. A healthy shell check does not prove every microapp route works.
-- Existing service material describes microapp assets as bundled and hosted in object storage. Organization settings and selected versions can affect what users see.
-- Version-selection controls are associated with service configuration. Do not assume their scope, restoration, or cleanup behavior without owner confirmation.
-- Role and scope behavior may affect menus and routes. Meeting material distinguishes the user-provisioning mode from a separate RBAC feature flag; do not conflate them or treat meeting descriptions as current operational authority.
-- Product surfaces can have different version controls and support paths. The current UI, authorized operator/approver, and exact procedure remain unconfirmed.
-- Source documentation describes a rollback path, but current approvals, cleanup, and recovery criteria require owner confirmation.
-- Deployment behavior can differ across environments. Confirm the current component/version matrix rather than assuming parity.
+- Existing service material describes a dashboard composed of independently managed UI components and environment-specific configuration. Treat this as a high-level model; confirm current implementation and ownership with the service team.
+- The route-failure and deployment notes are learning inputs, not current operating procedures. Exact control names, access paths, approvals, rollback steps, and recovery checks remain in internal source material and require owner confirmation before use.
 
 ## Work completed and recent learning
 
@@ -55,13 +50,13 @@ Current state:
 - An experienced engineer demonstrated part of a live recovery process during a runbook discussion. This improved operational understanding but did not constitute a tabletop or validate every runbook step.
 - Reviewed a separate RBAC overview recording and a separate teammate discussion summary. Keep those sources distinct; the teammate document is an overview of a call, not a recording/transcript of that person.
 - Identified an incident-review lead using dashboard/service search terms. Access guidance and monitoring links from a teammate are still pending.
-- A resource manager asked that SCC/BFG questions be assigned to an owner and discussed in the team's regular stand-ups; until confirmation, mark them unconfirmed.
+- A resource manager asked that environment-specific controls and ownership questions be assigned to an owner and discussed in regular stand-ups; until confirmation, mark them unconfirmed.
 
 ## Open questions
 
-1. Who will own SCC and BFG procedure confirmation? Ask the service manager to name the appropriate owner.
-2. What is the correct SCC UI/environment, and who approves/performs the change?
-3. Which BFG setting name is current for the scoped environment, and who owns any temporary override cleanup if that becomes relevant?
+1. Who will own confirmation of environment-specific configuration and recovery procedures?
+2. Which current administrative interface and environment apply, and who approves or performs changes?
+3. Which configuration is current for the scoped environment, and who owns cleanup of any temporary override if relevant?
 4. Is exact-route user verification sufficient for recovery, or are additional checks required?
 5. Which team Git repository should hold the one-folder service knowledge package?
 6. Which repositories, Jenkins jobs, deployment environments, dashboards, alerts, and on-call contacts are current? Existing links and meeting reports need freshness checks.
@@ -122,7 +117,7 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 
 ## Live walkthrough and incident-inventory update (sanitized)
 
-- A live issue arose during a runbook discussion, and an experienced engineer demonstrated part of the recovery process. This is a learning example, not a validated general procedure. Approval, exact UI, propagation behavior, and applicability across product surfaces still require confirmation.
+- An experienced engineer demonstrated part of a recovery process during a runbook discussion. This is a learning example, not a validated general procedure; ownership and applicability still require confirmation.
 - The engineer offered to map issue types to runbook actions and support on-call shadowing. Ownership boundaries between the settings site and the dashboard frame service were clarified.
 - The stand-up covered incident-inventory ownership; the service manager corrected the ownership assessment, and a tracking reference was shared. Preserve the updated ownership when continuing the incident review.
 - Follow-up: share the incident inventory, review the team's existing runbooks, continue a design-based FMEA, and arrange shadowing/tabletop work. This walkthrough is not itself a tabletop or full runbook validation.
@@ -130,7 +125,7 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 ## Initial engagement framing (manager email dated 2026-10-06, sanitized)
 
 - The manager's initial 1:1 invitation framed the embed around onboarding to the Day-0 activities and partnering across two related service teams to improve on-call and runbook hygiene.
-- The manager's stated goals included improving runbooks and alerting, building dashboards from existing observability data, and reducing deployment burden, especially for government deployments. These are broad objectives, not separate assignments unless prioritized.
+- The manager's stated goals included improving runbooks and alerting, using existing observability data, and reducing deployment burden. These are broad objectives, not separate assignments unless prioritized.
 - The shared resource bundle covered on-call operations, deployment troubleshooting and validation, settings references, service architecture, alerts, and E2E testing. Some documents were explicitly marked work in progress; the Day-0 kickoff plan was later reviewed locally and is now the reference for core activities and mutually selected secondary activities.
 
 ## Manager 1:1 update (summary supplied 2026-11-19, sanitized)
@@ -149,22 +144,21 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 - Related work is tracked under the service-readiness effort. Confirm current acceptance criteria and status in the source tracker before relying on this summary; reuse existing tests and avoid duplicate implementation.
 - Existing on-call guidance describes manual PR readiness checks. Treat those as candidate requirements until the assigned scope and environments are confirmed by the service owner.
 
-## Incident-process case study (updated 2026-11-24, sanitized)
+## Incident-process learning (updated 2026-11-24, sanitized)
 
-- A past incident was reviewed as a learning case for incident declaration and record consistency. Owner confirmation is still needed for the declaration trigger and current incident-field guidance; no policy breach is inferred.
-- A case-based response-runbook draft was prepared with a responder lifecycle. Declaration threshold, escalation, update cadence, and recovery criteria remain owner-validation items. No policy or incident-system change has been made.
-- The case study has surfaced process questions, but it is not complete as team guidance until the relevant owner confirms them and the decision aid is recorded in the agreed location.
+- An incident was reviewed as a process-learning case. The incident-opening guidance and documentation practices still need owner review; no policy breach is inferred.
+- A response-runbook draft is awaiting owner review. No incident-system or policy change has been made.
 
 ## FMEA progress (updated 2026-11-24, sanitized)
 
-- A qualitative FMEA draft is available for partial dashboard/microapp route failures. Failure-mode wording and technical mechanism still need service-engineer validation.
-- Risk scales, scoring, treatment priorities/owners, and broader case-set validation are pending. A Jira ticket draft was prepared to complete and review the analysis; no ticket has been created. The current worksheet is a working draft and is not presented as a completed or approved FMEA.
-- Review of an approved retrospective surfaced environment-dependent impact, a detection-coverage gap, and questions about recovery verification and incident metrics. Treat these as case-specific findings pending owner review, not team-wide policy.
+- A qualitative service FMEA draft is available. Failure-mode wording and technical mechanisms still need service-engineer validation.
+- Risk scales, scoring, treatment priorities/owners, and broader case-set validation are pending. The worksheet is a working draft, not a completed or approved FMEA.
+- A retrospective raised questions about impact interpretation, detection coverage, and recovery evidence. Keep these as case-specific learning pending owner review, not team-wide policy.
 
 ## Published documentation and issue-link audit (updated 2026-11-27, sanitized)
 
 - Published service, runbook, FMEA, and weekly-report artifacts were reviewed against local drafts. Public memory intentionally omits internal links and work-item/incident identifiers.
-- The route-failure FMEA is a working draft; evidence links, readability, scoring, and owner review remain open.
+- The FMEA is a working draft; evidence links, readability, scoring, and owner review remain open.
 - A published incident-response runbook needs synchronization with the newer local responder lifecycle. Declaration threshold, escalation, update cadence, and recovery criteria still need owner confirmation.
 - Some published service/weekly materials are stale relative to later user-reported inventory and FMEA work. Update them from dated evidence and keep user-reported grouping distinct from owner validation.
 - Some tracking records still need documentation links and clearer remaining acceptance/validation work. No external pages or issues were edited during the audit.
@@ -173,21 +167,19 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 
 - The current engagement context lists Dec 1 as the expected end date; an extension is unconfirmed. Keep remaining validation work prioritized for the close-out window.
 - The structured incident-response runbook is now present in the local project files. Its published copy still needs synchronization; declaration, escalation, update cadence, and recovery criteria require owner confirmation.
-- The partial route-failure FMEA is published as a working draft. Its worksheet remains wide, evidence links need improvement, and scoring and service-owner review are still open.
+- The FMEA is published as a working draft. Its worksheet needs clearer evidence links and formatting; scoring and service-owner review remain open.
 - The 12-month incident inventory is reported complete and broadly grouped, but coverage, cause/fix analysis, and owner validation remain undocumented.
-- PR-template fields were updated in a draft change, and Vivek reports the integration app is installed. The PR remains open/draft; a populated description and dry-run are still pending. No merge enforcement or approval-state validation is claimed.
+- PR-template fields were updated in a draft change, and Vivek reports the integration app is installed. A dry-run received a missing-fields response; provider checks were skipped because no supported target was selected. No record was created and no merge enforcement or approval-state validation is claimed.
 - The published documentation audit identified stale service/weekly entries and local-vs-published runbook differences; synchronization and owner review remain open.
 
 ## Additional operational runbook work (updated 2026-11-30, sanitized)
 
-- A separate assigned task is to prepare an operational runbook for redeploying a monitoring agent when its test reports missing results. A local draft now includes a quick reference, impact summary, triage and escalation decision points, redeployment and recovery checks, communication guidance, and open owner-review items.
-- The draft is based on current service documentation but has not been approved or exercised. Review is needed to confirm the alert mapping, severity and impact, production authorization and recovery criteria, escalation contacts, and notification channel before publication or use on call.
-- A second draft version contains more detailed platform-specific steps. Retain only steps validated by the current owners and source procedures; do not publish unverified time estimates, access paths, or recovery claims.
+- A separate monitoring-agent runbook is assigned and has a local draft. It has not been approved or exercised; ownership, authorization, monitoring, escalation, and recovery guidance still need review.
 
-## Status update (synced 2026-12-04, sanitized)
+## Status update (synced 2026-12-09, sanitized)
 
-- The PR integration app installation is reported complete. The PR remains open and in draft; its body needs representative field values before a dry-run. The dry-run and any separately authorized non-production record-creation check have not been reported as completed.
-- The dry-run is understood not to create change records. Confirm the service/environment mapping and intended non-production target with an owner before any record-creation command.
+- The PR integration app installation is reported complete. A dry-run command on the existing draft PR received a bot response listing missing fields; provider checks were skipped because no supported target was selected. No change records were created or modified. The last inspected PR snapshot was open and draft; its status since then has not been rechecked.
+- The current dry-run confirms command delivery only. After the template is merged, use a new PR populated from it, select an agreed supported non-production environment, and rerun the dry-run to validate fields and provider preflight. Any record-creation command remains separate and requires an agreed target and authorization.
 - A separate monitoring-agent redeployment runbook draft is in progress. It has not been approved or exercised; owner review of authorization, alert mapping, escalation and recovery criteria remains open.
 - Other open evidence areas remain: owner validation of the route-failure runbook and FMEA, incident inventory coverage and cause/fix attribution, observability mapping, and formal on-call participation.
 
@@ -195,12 +187,12 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 
 - Meeting notes recorded follow-up reviews of the route-failure and monitoring-agent runbook drafts, feedback on the service knowledge and weekly activity records, and additional FMEA calibration using lower-severity cases. These are assignments/plans only; no completed review, approval, training, or rollout is established.
 - The PR-template integration is planned for team adoption after training. Merge and adoption remain unconfirmed.
-- A read-only review is assigned to compare the CI controller and its infrastructure configuration with a proposed pre-production/promotion design, then identify whether existing runbooks need updates. The current controller configuration and implementation are unverified; no build or deployment was run.
+- A read-only review is assigned to compare the CI controller and its infrastructure configuration with a proposed pre-production/promotion design, then identify whether existing runbooks need updates. The current controller configuration and implementation are unverified; no build or deployment was run. The next checkpoint is to note whether the controller is accessible and whether pre-production or promotion jobs appear, without starting them. The controller's infrastructure repository has not yet been identified; keep it distinct from code repositories named in the proposal.
 - The meeting summary and draft design describe the pre-production setup differently; the implemented shape remains unverified. The current handoff is paused at read-only controller discovery, awaiting the engineer's observation before continuing one step at a time. No pipeline job has been run.
 - A prior handoff also listed a possible current-deployment runbook and future pipeline PR reviews, but the latest local meeting summary does not clearly confirm those assignments. Verify the original notes before treating them as commitments.
 - Review of the route-failure and monitoring-agent runbook drafts, the service knowledge document, and the weekly activity record remains pending. FMEA calibration is waiting on additional lower-severity examples; no new scores or approvals are established.
 - A request message for access to monitoring tools was drafted, but there is no evidence it was submitted or that access was granted.
-- Separately, a platform discussion raised possible future replacement of personal access tokens (PATs) with GitHub Apps in Jenkins pipelines. This is not part of the service-team assignment and should not be conflated with the existing PR integration app. General Jenkins guidance is to use GitHub App credentials through the GitHub Branch Source plugin and short-lived installation tokens for pipeline API operations; confirm plugin compatibility, permissions, and local platform standards before implementation.
+- Separately, a platform discussion raised possible future replacement of long-lived credentials with app-based authentication in CI. This is not part of the service-team assignment and should not be conflated with the PR integration app. Confirm platform standards and implementation support before proposing changes.
 
 ## Working cadence (synced from Claude project, 2026-11-24)
 
