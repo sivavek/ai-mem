@@ -11,6 +11,7 @@
 - `research.md` — indicator and strategy research findings (what was tested, what failed).
 - `stock-models.md` — fundamental company models and valuation calls (ITC from 27 Nov 2026).
 - Full journal (source of truth): Obsidian vault `sivavek/Trading Journal.md`; stock-check verdicts in `03 Resources/Trading Brain/Wiki/journal/stock-calls.md`.
+- Holdings reviews (routine trim/exit/hold/add check of the Zerodha account): reports in Google Drive `Claude Reports/Finance/Holdings reviews/YYYY-MM-DD Holdings review`. Holdings, quantities and P&L stay out of this public repo. Method: Kite holdings for qty/avg/price; trend from NSE bhavcopy (50/200-day and its 1-month slope, RSI 14, distance from 52-week high, 6-month return vs Nifty); reuse the last stock-check fundamental score when no new quarter has been reported; give every holding an exit level and, where relevant, an add trigger.
 - Research code and backtests: repo `sivavek/backtest-cci` (its `CLAUDE.md` is the full record).
 
 ## Strategies in use
