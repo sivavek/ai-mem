@@ -1,7 +1,7 @@
 # Voltron / DEM Embedded SRE Context
 
 **Purpose:** Portable, sanitized working context for another AI assistant.
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-10
 
 ## Memory sync preference
 
@@ -193,6 +193,22 @@ Source: the program's embedding execution plan document. It is sanitized here, w
 - Review of the route-failure and monitoring-agent runbook drafts, the service knowledge document, and the weekly activity record remains pending. FMEA calibration is waiting on additional lower-severity examples; no new scores or approvals are established.
 - A request message for access to monitoring tools was drafted, but there is no evidence it was submitted or that access was granted.
 - Separately, a platform discussion raised possible future replacement of long-lived credentials with app-based authentication in CI. This is not part of the service-team assignment and should not be conflated with the PR integration app. Confirm platform standards and implementation support before proposing changes.
+
+## Final assignment: production alert runbook coverage (proposed 2026-12-10, sanitized)
+
+Source: a service-team lead's (Sam's) proposal for additional work through Dec 18. This supersedes the earlier Dec 1 end date; Dec 18 is now the planned last day with the service team.
+
+- Context: a platform reliability program asked every team for a runbook audit across all production environments. The team's audit page is published internally.
+- Baseline: only 2 of 22 production alerts across five production environments have a runbook linked on the alert, and none are managed in code. On-call currently receives paging and chat alerts with no runbook for several cases, including dashboard login, an identity service, a regional TLS certificate expiry, and errors from a regulated environment's configuration service.
+- Vivek owns this work through Dec 18 so feature engineers stay on sprint work.
+- Plan:
+  - Dec 10–11: verify and link existing runbooks to 7 alerts; finish the review of the monitoring-agent redeployment runbook.
+  - Dec 11–12: match the regulated environment's configuration-service monitors to runbook work already in progress with that environment's SRE team.
+  - Dec 12–17: write short alert-specific runbook sections for the remaining 15 alerts, in 4 groups, and link them on the alerts.
+  - Dec 18: update the program's audit page; engagement with the service team ends.
+- Target outcome: 22 of 22 production alerts have a runbook that appears in the on-call message (up from 2 of 22).
+- Out of scope: moving alert detectors into infrastructure-as-code, new monitoring for coverage gaps, and an unused proxy stack. These are recorded as drift on the audit page for later.
+- Status: proposed plan; no alerts have been linked or runbooks written under it yet.
 
 ## Working cadence (synced from Claude project, 2026-11-24)
 
