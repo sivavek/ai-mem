@@ -1,5 +1,10 @@
 # Voltron / DEM Embedded SRE Context
 
+> Cross-project index: this README remains the Voltron/DEM handoff. The separate
+> sanitized CDaaS project package is in [`cdaas/`](cdaas/README.md); use that
+> folder as the project root for CDaaS work. Keep private operational details in
+> company-controlled storage, not this public repository.
+
 **Purpose:** Portable, sanitized working context for another AI assistant.
 **Last updated:** 2026-12-11
 
