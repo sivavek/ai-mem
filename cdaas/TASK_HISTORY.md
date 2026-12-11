@@ -7,16 +7,30 @@ evidence index.
 
 ## Historical work captured
 
+Search by the bold area name or these terms: `Gateway API`, `Terraform`,
+`ingress`, `Jenkins`, `agent`, `image hardening`, `AWS identity`, `Git
+authentication`, `SonarQube`, `support triage`, `scope boundary`, `observability`.
+
 | Period | Area | Work and result | Status/evidence | Impact |
 |---|---|---|---|---|
-| 2026, date to confirm | Platform migration | Investigated a staged move from an ingress controller to Gateway API; documented Terraform workflow, state separation, routing ownership, validation, and rollback boundaries. | Working technical memory; confirm current branch and plan privately. | Reliability and migration risk reduction proposed; measured outcome not recorded. |
-| 2026, date to confirm | Platform validation | Reviewed a development canary path and checked route reachability plus agent execution. Identified additional authentication, source-control, telemetry, and agent-protocol checks. | Partial validation; do not describe the migration as fully validated. | Reduced uncertainty; no time or incident reduction measured. |
-| 2026, date to confirm | Image security | Designed a separate hardening scaffold and documented image provenance, source approval, runtime-contract, scanning, and publication gates. | Scaffold and analysis recorded; image publication not established. | Security and reproducibility improvement intended; not measured. |
-| 2026, date to confirm | Jenkins/AWS access | Compared direct cross-account role assumption with service-to-service authentication and recorded the scoped use cases. | Guidance recorded in local memory; re-check current platform policy. | Avoids broadening agent permissions; outcome not measured. |
-| 2026, date to confirm | Jenkins troubleshooting | Investigated repository authentication symptoms across agent checkout and controller-side indexing; recorded that they are separate paths requiring separate validation. | Case-specific findings; exact logs and resolution status are private. | Better diagnostic separation; no support-time baseline recorded. |
-| 2026, date to confirm | CDaaS support | Reviewed reports involving plugins, credentials, agent capacity/storage, SonarQube onboarding/scanners, and image selection. Marked several as unresolved until primary evidence confirms the fix. | Partial team-chat and ticket evidence; verify each case privately. | Searchable precedent; no quantified impact. |
-| 2026, date to confirm | Operational tooling | Worked with platform CLIs and documentation for Jenkins/SonarQube operations and usage insights. | Repositories and exact task records are private. | Improve repeatability; measurement not recorded. |
-| 2026-12 | Support boundary | Captured scope-triage guidance for requests involving separately owned regulated deployment environments and tenant-owned pipeline logic. | Reported colleague guidance; confirm with current owners before applying. | Reduces misrouting risk; no metric recorded. |
+| 2026, date to confirm | **Gateway API / Terraform** | Investigated a staged move from an ingress controller to Gateway API; separated shared API definitions from gateway resources in infrastructure state; documented isolated routing ownership and a rollback boundary. The migration skill records Terraform as the supported deployment path. | Working technical memory; confirm current branch and plan privately. | Reliability and migration risk reduction proposed; measured outcome not recorded. |
+| 2026, date to confirm | **Migration canary validation** | Reviewed a development canary and a second routing path. Observed route acceptance and a request reaching the service; a Jenkins agent also completed a job after the network change. Found remaining gaps in authenticated login, source-control integration, monitoring, and an agent protocol. | Partial validation only. A successful page or job did not prove all paths. Recheck current live state privately. | Reduced uncertainty; no time or incident reduction measured. |
+| 2026, date to confirm | **Migration rollback and ownership** | Recorded that some routing/DNS and legacy resources were outside the migration's infrastructure ownership. Documented sequencing and preservation requirements for rollback in private working memory. | Operational procedure intentionally kept private; review current change process before use. | Protects existing traffic and shared resources; no incident avoided or measured. |
+| 2026, date to confirm | **Image security / hardening** | Designed a separate controller/data-plane image scaffold; captured immutable source, provenance, vendor approval, scanning, runtime-contract, and publication gates. Build and publish stop-gates were recorded in the working memory. | Scaffold and analysis recorded; production image publication not established. | Security and reproducibility improvement intended; not measured. |
+| 2026, date to confirm | **Jenkins / AWS identity** | Compared the narrow credentials-provider role with pipeline access to AWS resources. Recorded service-to-service workload identity as the preferred pipeline pattern instead of expanding agent roles for arbitrary cross-account access. | Guidance recorded in local memory; re-check current platform policy and service library behavior. | Avoids broadening agent permissions; outcome not measured. |
+| 2026, date to confirm | **Jenkins Git authentication** | Investigated an agent-side persistent Git configuration problem separately from controller-side API authentication during multibranch indexing. Captured distinct validation paths and the need to confirm each with its own successful scan or build. | Case-specific findings; exact logs, credential names, and resolution status are private. | Better diagnostic separation; no support-time baseline recorded. |
+| 2026, date to confirm | **Jenkins / SonarQube support** | Reviewed support patterns involving plugin or identity changes, repository credentials, agent capacity/storage, SonarQube bot onboarding and group mapping, project access, scanner/runtime compatibility, and image-source questions. | Partial team-chat and ticket evidence. Several outcomes were not verified; inspect the private case record before applying as precedent. | Searchable precedent; no quantified impact. |
+| 2026, date to confirm | **Operational tooling** | Used and documented platform diagnostics for Jenkins and SonarQube, alongside usage-insight tooling and support runbooks. | Repository details and exact task records remain private. | Intended to improve repeatability; measurement not recorded. |
+| 2026-12 | **Support boundary / scope triage** | Captured guidance separating shared commercial platform support from separately owned regulated deployment environments and tenant-owned pipeline logic. | Reported colleague guidance; confirm with current owners before applying. | Reduces misrouting risk; no metric recorded. |
+
+## Search notes
+
+- Use the private evidence index for exact ticket, repository, branch, build,
+  environment, and decision references.
+- The public history records outcomes and search vocabulary, not the complete
+  support transcript or change procedure.
+- If a search result is only a reported example, preserve that uncertainty and
+  verify the current source before treating it as a known fix.
 
 ## Active or recently assigned work (verify before acting)
 
